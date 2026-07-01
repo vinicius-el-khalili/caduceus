@@ -25,5 +25,31 @@ defmodule Caduceus.InstallationsTest do
       assert installation.vehicle_id == vehicle.id
       assert Repo.get!(Device, device.id).status == :active
     end
+
+    test "não permite dois dispositivos na mesma função do mesmo veículo" do
+      org = organization_fixture()
+      vehicle = vehicle_fixture(%{organization: org})
+      device_a = device_fixture(%{organization: org})
+      device_b = device_fixture(%{organization: org})
+      technician = technician_fixture()
+
+      assert {:ok, _installation} =
+               Installations.install_device(%{
+                 vehicle_id: vehicle.id,
+                 device_id: device_a.id,
+                 technician_id: technician.id,
+                 role: :position
+               })
+
+      assert {:error, changeset} =
+               Installations.install_device(%{
+                 vehicle_id: vehicle.id,
+                 device_id: device_b.id,
+                 technician_id: technician.id,
+                 role: :position
+               })
+
+      refute changeset.valid?
+    end
   end
 end

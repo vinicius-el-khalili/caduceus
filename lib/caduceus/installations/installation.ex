@@ -33,5 +33,6 @@ defmodule Caduceus.Installations.Installation do
     |> assoc_constraint(:vehicle)
     |> assoc_constraint(:device)
     |> assoc_constraint(:technician)
+    |> unique_constraint([:vehicle_id, :role])
   end
 end
