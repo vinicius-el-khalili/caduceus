@@ -49,7 +49,7 @@ defmodule Caduceus.InstallationsTest do
                  role: :position
                })
 
-      refute changeset.valid?
+      assert %{role: ["this vehicle already has a device in this role"]} = errors_on(changeset)
     end
   end
 end

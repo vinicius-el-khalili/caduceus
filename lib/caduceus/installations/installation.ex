@@ -33,6 +33,9 @@ defmodule Caduceus.Installations.Installation do
     |> assoc_constraint(:vehicle)
     |> assoc_constraint(:device)
     |> assoc_constraint(:technician)
-    |> unique_constraint([:vehicle_id, :role])
+    |> unique_constraint(:role,
+      name: :installations_vehicle_id_role_index,
+      message: "this vehicle already has a device in this role"
+    )
   end
 end
